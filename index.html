@@ -24,6 +24,7 @@ button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .tab{font-size:1.15rem;font-weight:700;padding:10px 24px;border-radius:10px}
 .bar button{font-size:.8rem;padding:3px 10px;border-radius:6px}
 .bar button.on{background:var(--self);color:var(--text);border-color:var(--selfb)}
+@media print{:root:root:root{--bg:#fff;--card:#fff;--text:#222;--muted:#6b6b6b;--line:#ccc;--self:#fff3c4;--selfb:#e0a800;--gov:#eef3f8;--warn:#fde8e6;--warnt:#b3261e;--accent:#2f5d62;--copy:#d9f0e3;--copyb:#1f7a4a;--copyt:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.bar{display:none}main{padding:0}li,.box{break-inside:avoid}.tab:not(.on){display:none}.tab.on{background:none;color:#000;border:0;padding:0;font-size:1.2rem}}
 .book{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:700px){.book{grid-template-columns:1fr}}
 .page{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
@@ -64,6 +65,7 @@ li input{margin-top:5px;width:18px;height:18px;flex:none}
 <div class="bar">
 <button id="f" type="button">只看自備項目</button>
 <button id="r" type="button">全部取消勾選</button>
+<button id="pr" type="button">列印</button>
 <span class="prog" id="p"></span>
 </div>
 
@@ -168,6 +170,7 @@ document.addEventListener("change",upd);upd();
 var fb=document.getElementById("f");
 fb.onclick=function(){var on=fb.classList.toggle("on");fb.textContent=on?"顯示全部":"只看自備項目";
 document.querySelectorAll("#list li,#list2 li").forEach(function(li){li.classList.toggle("hide",on&&!li.classList.contains("self")&&!li.classList.contains("copy"))})};
+document.getElementById("pr").onclick=function(){window.print()};
 document.getElementById("r").onclick=function(){all().forEach(function(c){c.checked=false});upd()};
 </script>
 </body>
