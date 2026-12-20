@@ -6,10 +6,10 @@
 <meta name="claude:search" content="行政作業流程檢核表(據點案與補助案核銷)。左側放置所得通報表,右側由上至下列出文件,標示自行作業與公所陳核文件,另有不歸檔與資本門另放區塊,可逐項打勾。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#f6f4ef;--card:#fff;--text:#222;--muted:#6b6b6b;--line:#e2ddd2;--self:#fff3c4;--selfb:#e0a800;--gov:#eef3f8;--warn:#fde8e6;--warnt:#b3261e;--accent:#2f5d62;--copy:#d9f0e3;--copyb:#1f7a4a;--copyt:#fff;
+:root{--bg:#f6f4ef;--card:#fff;--text:#222;--muted:#6b6b6b;--line:#e2ddd2;--self:#fff3c4;--selfb:#e0a800;--gov:#eef3f8;--warn:#fde8e6;--warnt:#b3261e;--accent:#2f5d62;--copy:#d9f0e3;--copyb:#1f7a4a;--copyt:#fff;--tabbar:#d9d2c3;--paper:#ece7dc;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--copy:#17402b;--copyb:#4cc38a;--copyt:#000;--bg:#171a1a;--card:#232727;--text:#eee;--muted:#a0a8a8;--line:#3a4040;--self:#4a3f10;--selfb:#e0a800;--gov:#27323a;--warn:#4a2522;--warnt:#ffb4ab;--accent:#7fc4c9}}
-:root[data-theme="dark"]{--copy:#17402b;--copyb:#4cc38a;--copyt:#000;--bg:#171a1a;--card:#232727;--text:#eee;--muted:#a0a8a8;--line:#3a4040;--self:#4a3f10;--selfb:#e0a800;--gov:#27323a;--warn:#4a2522;--warnt:#ffb4ab;--accent:#7fc4c9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tabbar:#0f1111;--paper:#2b3030;--copy:#17402b;--copyb:#4cc38a;--copyt:#000;--bg:#171a1a;--card:#232727;--text:#eee;--muted:#a0a8a8;--line:#3a4040;--self:#4a3f10;--selfb:#e0a800;--gov:#27323a;--warn:#4a2522;--warnt:#ffb4ab;--accent:#7fc4c9}}
+:root[data-theme="dark"]{--tabbar:#0f1111;--paper:#2b3030;--copy:#17402b;--copyb:#4cc38a;--copyt:#000;--bg:#171a1a;--card:#232727;--text:#eee;--muted:#a0a8a8;--line:#3a4040;--self:#4a3f10;--selfb:#e0a800;--gov:#27323a;--warn:#4a2522;--warnt:#ffb4ab;--accent:#7fc4c9}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.6}
 main{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
@@ -21,10 +21,15 @@ h1{font-size:1.5rem;margin:0 0 4px;color:var(--accent)}
 .tag.gov{background:var(--gov)}
 button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:6px 12px;cursor:pointer}
 button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-.tab{font-size:1.15rem;font-weight:700;padding:10px 24px;border-radius:10px}
+.tab{position:relative;border:0;background:transparent;color:var(--muted);font-size:1.1rem;font-weight:700;padding:10px 22px;border-radius:14px 14px 0 0}
+.tab.on{background:var(--paper);color:var(--text);z-index:1}
+.tab.on::before,.tab.on::after{content:"";position:absolute;bottom:0;width:14px;height:14px}
+.tab.on::before{left:-14px;background:radial-gradient(circle at 0 0,transparent 14px,var(--paper) 14.5px)}
+.tab.on::after{right:-14px;background:radial-gradient(circle at 100% 0,transparent 14px,var(--paper) 14.5px)}
 .bar button{font-size:.8rem;padding:3px 10px;border-radius:6px}
 .bar button.on{background:var(--self);color:var(--text);border-color:var(--selfb)}
-@media print{:root:root:root{--bg:#fff;--card:#fff;--text:#222;--muted:#6b6b6b;--line:#ccc;--self:#fff3c4;--selfb:#e0a800;--gov:#eef3f8;--warn:#fde8e6;--warnt:#b3261e;--accent:#2f5d62;--copy:#d9f0e3;--copyb:#1f7a4a;--copyt:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.bar{display:none}main{padding:0}li,.box{break-inside:avoid}.tab:not(.on){display:none}.tab.on{background:none;color:#000;border:0;padding:0;font-size:1.2rem}}
+@page{margin:0}
+@media print{:root:root:root{--bg:#fff;--card:#fff;--text:#222;--muted:#6b6b6b;--line:#ccc;--self:#fff3c4;--selfb:#e0a800;--gov:#eef3f8;--warn:#fde8e6;--warnt:#b3261e;--accent:#2f5d62;--copy:#d9f0e3;--copyb:#1f7a4a;--copyt:#fff;--tabbar:#fff;--paper:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.bar{display:none}main{padding:12mm}li,.box{break-inside:avoid}.tab:not(.on){display:none}.tab.on{background:none;color:#000;border:0;padding:0;font-size:1.2rem}.tab.on::before,.tab.on::after{display:none}.tabs{padding:0}.folder{padding:0}}
 .book{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:700px){.book{grid-template-columns:1fr}}
 .page{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
@@ -38,7 +43,8 @@ li.copy{background:var(--copy);border-color:var(--copyb)}
 .box.small{margin-top:12px;padding:10px 12px}
 .gray{color:var(--muted)}
 .view.hide{display:none}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs{display:flex;gap:4px;padding:8px 14px 0;background:var(--tabbar);border-radius:14px 14px 0 0}
+.folder{background:var(--paper);padding:14px;border-radius:0 0 14px 14px}
 .box.small h3{font-size:.9rem}
 li.done .t{text-decoration:line-through;opacity:.5}
 li.hide{display:none}
@@ -62,6 +68,7 @@ li input{margin-top:5px;width:18px;height:18px;flex:none}
 <button type="button" class="tab on" data-v="v1">據點案核銷</button>
 <button type="button" class="tab" data-v="v2">補助案核銷</button>
 </div>
+<div class="folder">
 <div class="bar">
 <button id="f" type="button">只看自備項目</button>
 <button id="r" type="button">全部取消勾選</button>
@@ -106,6 +113,7 @@ li input{margin-top:5px;width:18px;height:18px;flex:none}
 <div class="box no">
 <h3>⚠ 不歸檔但務必掃描</h3>
 <ul><li><span class="t">依據</span></li><li><span class="t">成果報告</span></li><li><span class="t">成果照片</span></li></ul>
+</div>
 </div>
 </div>
 </main>
