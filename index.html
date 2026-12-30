@@ -68,9 +68,9 @@ li{box-sizing:border-box;min-height:48px;align-items:center;padding-top:2px;padd
 li:has(small){min-height:64px}
 li input{margin-top:0}
 @media(max-width:700px){li{font-size:.875rem;gap:6px}}
-/* 據點案：左側在上，右側清單分兩欄 */
-#v1 .book{grid-template-columns:minmax(0,1fr)}
-@media(min-width:701px),print{#list{columns:2;column-gap:10px}#list li{break-inside:avoid}}
+/* 據點案：左右並排，右側清單分兩欄 */
+@media(min-width:701px),print{#v1 .book{grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);align-items:start}#v1 .page{padding:10px}#v1 li{gap:6px;font-size:.875rem}}
+@media(min-width:900px){#list{columns:2;column-gap:10px}#list li{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -192,7 +192,7 @@ if(x[4])li.className+=" brown";
 li.innerHTML="<input type='checkbox'><span class='n'>"+x[0]+"</span><span class='t'>"+x[1]+(x[2]?"<small>"+x[2]+"</small>":"")+"</span>"+(x[3]?"<span class='badge"+(x[3]==2?" c":"")+"'>"+(x[3]==2?"自行影印":"自行作業")+"</span>":"");
 return li}
 var L=document.getElementById("list");
-items.forEach(function(x){L.appendChild(row(x))});
+items.forEach(function(x,i){x[0]=i+1;L.appendChild(row(x))});
 var items2=[
 ["","支出憑證黏存單","黏貼領款收據/團體務必蓋CGSS章",1],
 ["","公所納入預算證明書-社區",""],
