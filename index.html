@@ -43,6 +43,11 @@ li.brown{background:var(--brown);border:2px solid #8b5a2b}
 .badge.c{background:var(--copyb);color:var(--copyt)}
 .box.small{margin-top:12px;padding:10px 12px}
 .gray{color:var(--muted)}
+details.sub{margin-top:14px;background:var(--card);border:2px solid #8b5a2b;border-radius:12px;padding:10px 14px}
+details.sub summary{cursor:pointer;font-weight:700}
+details.sub h4{margin:14px 0 4px;color:var(--accent);font-size:.95rem}
+details.sub .path{color:var(--muted);font-size:.85rem;margin:0 0 8px}
+li.key{background:var(--warn);border-color:var(--warnt)}
 .view.hide{display:none}
 .tabs{display:flex;gap:4px;padding:8px 14px 0;background:var(--tabbar);border-radius:14px 14px 0 0}
 .folder{background:var(--paper);padding:14px;border-radius:0 0 14px 14px}
@@ -93,6 +98,30 @@ li input{margin-top:5px;width:18px;height:18px;flex:none}
 <ul id="list"></ul>
 </section>
 </div>
+
+<details class="sub">
+<summary>📁 預撥沖轉操作步驟(歲計會計資訊管理系統)</summary>
+<h4>一、查詢簽證號與傳票資訊</h4>
+<p class="path">地方政府歲計會計資訊管理系統 → 新預算執行系統 → 經費動用 → 簽證作業</p>
+<ul>
+<li><input type="checkbox"><span class="n">1</span><span class="t">查詢</span></li>
+<li><input type="checkbox"><span class="n">2</span><span class="t">簽證主號:%○○○○ → 查詢</span></li>
+<li><input type="checkbox"><span class="n">3</span><span class="t">按右邊簽證號加「簽付」</span></li>
+<li><input type="checkbox"><span class="n">4</span><span class="t">點簽證號○○○ → 查詢傳票資訊</span></li>
+<li class="key"><input type="checkbox"><span class="n">5</span><span class="t">傳票號碼<small>記下來</small></span></li>
+<li class="key"><input type="checkbox"><span class="n">6</span><span class="t">製票日期<small>記下來</small></span></li>
+</ul>
+<h4>二、預付費用沖轉</h4>
+<p class="path">回系統列表 → 新預算執行系統 → 預付費用沖轉 → 預付費用明細沖銷</p>
+<ul>
+<li class="key"><input type="checkbox"><span class="n">1</span><span class="t">新增<small>點一下即可,按鈕較敏感!</small></span></li>
+<li><input type="checkbox"><span class="n">2</span><span class="t">確定</span></li>
+<li><input type="checkbox"><span class="n">3</span><span class="t">左邊會出現沖銷號,點下去</span></li>
+<li><input type="checkbox"><span class="n">4</span><span class="t">由待沖銷新增</span></li>
+<li><input type="checkbox"><span class="n">5</span><span class="t">找到傳票號碼</span></li>
+<li><input type="checkbox"><span class="n">6</span><span class="t">按打勾確定勾選</span></li>
+</ul>
+</details>
 
 <div class="box no">
 <h3>⚠ 年底不歸檔但務必掃描</h3>
