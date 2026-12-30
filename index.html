@@ -45,6 +45,7 @@ li.brown{background:var(--brown);border:2px solid #8b5a2b}
 .gray{color:var(--muted)}
 details.sub{margin-top:14px;background:var(--card);border:2px solid #8b5a2b;border-radius:12px;padding:10px 14px}
 details.sub summary{cursor:pointer;font-weight:700}
+details.sub.tax{border-color:var(--accent)}
 details.sub h4{margin:14px 0 4px;color:var(--accent);font-size:.95rem}
 details.sub .path{color:var(--muted);font-size:.85rem;margin:0 0 8px}
 .view.hide{display:none}
@@ -98,6 +99,7 @@ li input{margin-top:5px;width:18px;height:18px;flex:none}
 </section>
 </div>
 
+<div id="tax1"></div>
 <details class="sub">
 <summary>📁 歲計會計資訊管理系統-預撥沖銷</summary>
 <h4>一、查詢簽證號與傳票資訊</h4>
@@ -117,10 +119,13 @@ li input{margin-top:5px;width:18px;height:18px;flex:none}
 <ul>
 <li class="key"><input type="checkbox"><span class="n">1</span><span class="t">新增<small>點一下即可,按鈕較敏感!</small></span></li>
 <li><input type="checkbox"><span class="n">2</span><span class="t">確定</span></li>
-<li><input type="checkbox"><span class="n">3</span><span class="t">左邊會出現沖銷號,點下去</span></li>
+<li><input type="checkbox"><span class="n">3</span><span class="t">點左邊出現的沖銷號</span></li>
 <li><input type="checkbox"><span class="n">4</span><span class="t">由待沖銷新增</span></li>
-<li><input type="checkbox"><span class="n">5</span><span class="t">找到傳票號碼</span></li>
-<li><input type="checkbox"><span class="n">6</span><span class="t">按打勾確定勾選</span></li>
+<li><input type="checkbox"><span class="n">5</span><span class="t">查詢</span></li>
+<li><input type="checkbox"><span class="n">6</span><span class="t">找到傳票號碼</span></li>
+<li><input type="checkbox"><span class="n">7</span><span class="t">打勾</span></li>
+<li><input type="checkbox"><span class="n">8</span><span class="t">確定勾選</span></li>
+<li><input type="checkbox"><span class="n">9</span><span class="t">確定</span></li>
 </ul>
 </details>
 
@@ -141,6 +146,7 @@ li input{margin-top:5px;width:18px;height:18px;flex:none}
 <ul id="list2"></ul>
 </section>
 </div>
+<div id="tax2"></div>
 <div class="box no">
 <h3>⚠ 不歸檔但務必掃描</h3>
 <ul><li><span class="t">依據</span></li><li><span class="t">成果報告</span></li><li><span class="t">成果照片</span></li></ul>
@@ -202,6 +208,8 @@ var items2=[
 ["","大簽整份正本送出去",""],
 ["","CGSS ×2－團體","單位為寺廟，無須登打CGSS",1]
 ];
+var taxSteps=['5.所得扣繳資料','新增','所得類別：95A實報實銷之政府補助','預設金額：核銷金額','摘要說明：複製支出憑證黏存單「用途摘要」','統一編號：○○○','打勾','▶','儲存','關閉','打勾','各項報表','所得通報表','列印','確定'];
+['tax1','tax2'].forEach(function(id){var h='<details class="sub tax"><summary>📁 彰化縣政府薪資管理系統-團體</summary><ul style="margin-top:10px">';taxSteps.forEach(function(s,i){h+='<li><input type="checkbox"><span class="n">'+(i+1)+'</span><span class="t">'+s+'</span></li>'});document.getElementById(id).innerHTML=h+'</ul></details>'});
 var L2=document.getElementById("list2");
 items2.forEach(function(x){L2.appendChild(row(x))});
 var all=function(){return document.querySelectorAll(".view:not(.hide) input")};
