@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>行政作業流程</title>
-<meta name="claude:search" content="行政作業流程檢核表(據點案與補助案核銷)。左側放置所得通報表,右側由上至下列出文件,標示自行作業與公所陳核文件,另有不歸檔與資本門另放區塊,可逐項打勾。">
+<meta name="claude:search" content="行政作業流程檢核表(據點案與補助案核銷)。左側放置所得通報表,右側由上至下列出文件,標示自行作業與公所陳核文件,另有不歸檔區塊,可逐項打勾。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#f6f4ef;--card:#fff;--text:#222;--muted:#6b6b6b;--line:#e2ddd2;--self:#fff3c4;--selfb:#e0a800;--gov:#eef3f8;--warn:#fde8e6;--warnt:#b3261e;--accent:#2f5d62;--copy:#d9f0e3;--copyb:#1f7a4a;--copyt:#fff;--tabbar:#d9d2c3;--paper:#ece7dc;--brown:#d8c0a0;
@@ -41,7 +41,6 @@ li.copy{background:var(--copy);border-color:var(--copyb)}
 li.brown{background:var(--brown);border:2px solid #8b5a2b}
 .tag.copy{background:var(--copy);border-color:var(--copyb)}
 .badge.c{background:var(--copyb);color:var(--copyt)}
-.box.small{margin-top:12px;padding:10px 12px}
 .gray{color:var(--muted)}
 details.sub{margin-top:14px;background:var(--card);border:2px solid #8b5a2b;border-radius:12px;padding:10px 14px}
 details.sub summary{cursor:pointer;font-weight:700}
@@ -51,7 +50,6 @@ details.sub .path{color:var(--muted);font-size:.85rem;margin:0 0 8px}
 .view.hide{display:none}
 .tabs{display:flex;gap:4px;padding:8px 14px 0;background:var(--tabbar);border-radius:14px 14px 0 0}
 .folder{background:var(--paper);padding:14px;border-radius:0 0 14px 14px}
-.box.small h3{font-size:.9rem}
 li.done .t{text-decoration:line-through;opacity:.5}
 li.hide{display:none}
 li input{margin-top:5px;width:18px;height:18px;flex:none}
@@ -87,10 +85,6 @@ li input{margin-top:5px;width:18px;height:18px;flex:none}
 <section class="page">
 <h2>左側放置</h2>
 <ul><li class="self"><input type="checkbox"><span class="t">所得通報表-團體</span><span class="badge">自行作業</span></li></ul>
-<div class="box small">
-<h3>若有做資本門,左側請另放</h3>
-<ul id="cap"></ul>
-</div>
 </section>
 
 <section class="page">
@@ -158,8 +152,9 @@ li input{margin-top:5px;width:18px;height:18px;flex:none}
 <script>
 var items=[
 ["","動用經費簽辦用紙","團體務必蓋CGSS章",1],
-["1","支出憑證黏存單－經常門","黏貼領款收據/團體務必蓋CGSS章",1],
-["","上次支出憑證黏存單","預付沖銷",2,1],
+["1","支出憑證黏存單","黏貼領款收據/團體務必蓋CGSS章",1],
+["","支出憑證黏存單（預撥）","預付沖銷",2,1],
+["","動用經費簽辦用紙(預撥決行)","預付沖銷",2,1],
 ["2","分批(次)核銷表","",1],
 ["","上次分批(次)核銷表","",2],
 ["3","累計請款表","",1],
@@ -182,21 +177,13 @@ var items=[
 ["","設施設備財產/非消耗品相片","<span class='gray'>核准項目要一致</span>"],
 ["","CGSS ×2－團體","單位為寺廟，無須登打CGSS",1]
 ];
-var cap=[
-["","支出憑證黏存單－資本門","",1],
-["","領款收據","若領款金額無分開經常門及資本門",2],
-["","動用經費簽辦用紙(決行)","",2],
-["","支出科目分攤表","",1],
-["","公所納入預算證明書－社區","",2]
-];
 function row(x){
 var li=document.createElement("li");if(x[3])li.className=x[3]==2?"copy":"self";
 if(x[4])li.className+=" brown";
 li.innerHTML="<input type='checkbox'><span class='n'>"+x[0]+"</span><span class='t'>"+x[1]+(x[2]?"<small>"+x[2]+"</small>":"")+"</span>"+(x[3]?"<span class='badge"+(x[3]==2?" c":"")+"'>"+(x[3]==2?"自行影印":"自行作業")+"</span>":"");
 return li}
-var L=document.getElementById("list"),C=document.getElementById("cap");
+var L=document.getElementById("list");
 items.forEach(function(x){L.appendChild(row(x))});
-cap.forEach(function(x){C.appendChild(row(x))});
 var items2=[
 ["","支出憑證黏存單","黏貼領款收據/團體務必蓋CGSS章",1],
 ["","公所納入預算證明書-社區",""],
