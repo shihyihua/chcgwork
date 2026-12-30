@@ -6,10 +6,10 @@
 <meta name="claude:search" content="行政作業流程檢核表(據點案與補助案核銷)。左側放置所得通報表,右側由上至下列出文件,標示自行作業與公所陳核文件,另有不歸檔與資本門另放區塊,可逐項打勾。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#f6f4ef;--card:#fff;--text:#222;--muted:#6b6b6b;--line:#e2ddd2;--self:#fff3c4;--selfb:#e0a800;--gov:#eef3f8;--warn:#fde8e6;--warnt:#b3261e;--accent:#2f5d62;--copy:#d9f0e3;--copyb:#1f7a4a;--copyt:#fff;--tabbar:#d9d2c3;--paper:#ece7dc;
+:root{--bg:#f6f4ef;--card:#fff;--text:#222;--muted:#6b6b6b;--line:#e2ddd2;--self:#fff3c4;--selfb:#e0a800;--gov:#eef3f8;--warn:#fde8e6;--warnt:#b3261e;--accent:#2f5d62;--copy:#d9f0e3;--copyb:#1f7a4a;--copyt:#fff;--tabbar:#d9d2c3;--paper:#ece7dc;--brown:#d8c0a0;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tabbar:#0f1111;--paper:#2b3030;--copy:#17402b;--copyb:#4cc38a;--copyt:#000;--bg:#171a1a;--card:#232727;--text:#eee;--muted:#a0a8a8;--line:#3a4040;--self:#4a3f10;--selfb:#e0a800;--gov:#27323a;--warn:#4a2522;--warnt:#ffb4ab;--accent:#7fc4c9}}
-:root[data-theme="dark"]{--tabbar:#0f1111;--paper:#2b3030;--copy:#17402b;--copyb:#4cc38a;--copyt:#000;--bg:#171a1a;--card:#232727;--text:#eee;--muted:#a0a8a8;--line:#3a4040;--self:#4a3f10;--selfb:#e0a800;--gov:#27323a;--warn:#4a2522;--warnt:#ffb4ab;--accent:#7fc4c9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--brown:#5b4330;--tabbar:#0f1111;--paper:#2b3030;--copy:#17402b;--copyb:#4cc38a;--copyt:#000;--bg:#171a1a;--card:#232727;--text:#eee;--muted:#a0a8a8;--line:#3a4040;--self:#4a3f10;--selfb:#e0a800;--gov:#27323a;--warn:#4a2522;--warnt:#ffb4ab;--accent:#7fc4c9}}
+:root[data-theme="dark"]{--brown:#5b4330;--tabbar:#0f1111;--paper:#2b3030;--copy:#17402b;--copyb:#4cc38a;--copyt:#000;--bg:#171a1a;--card:#232727;--text:#eee;--muted:#a0a8a8;--line:#3a4040;--self:#4a3f10;--selfb:#e0a800;--gov:#27323a;--warn:#4a2522;--warnt:#ffb4ab;--accent:#7fc4c9}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.6}
 main{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
@@ -29,7 +29,7 @@ button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .bar button{font-size:.8rem;padding:3px 10px;border-radius:6px}
 .bar button.on{background:var(--self);color:var(--text);border-color:var(--selfb)}
 @page{margin:0}
-@media print{:root:root:root{--bg:#fff;--card:#fff;--text:#222;--muted:#6b6b6b;--line:#ccc;--self:#fff3c4;--selfb:#e0a800;--gov:#eef3f8;--warn:#fde8e6;--warnt:#b3261e;--accent:#2f5d62;--copy:#d9f0e3;--copyb:#1f7a4a;--copyt:#fff;--tabbar:#fff;--paper:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.bar{display:none}main{padding:12mm}li,.box{break-inside:avoid}.tab:not(.on){display:none}.tab.on{background:none;color:#000;border:0;padding:0;font-size:1.2rem}.tab.on::before,.tab.on::after{display:none}.tabs{padding:0}.folder{padding:0}}
+@media print{:root:root:root{--bg:#fff;--card:#fff;--text:#222;--muted:#6b6b6b;--line:#ccc;--self:#fff3c4;--selfb:#e0a800;--gov:#eef3f8;--warn:#fde8e6;--warnt:#b3261e;--accent:#2f5d62;--copy:#d9f0e3;--copyb:#1f7a4a;--copyt:#fff;--tabbar:#fff;--paper:#fff;--brown:#d8c0a0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.bar{display:none}main{padding:12mm}li,.box{break-inside:avoid}.tab:not(.on){display:none}.tab.on{background:none;color:#000;border:0;padding:0;font-size:1.2rem}.tab.on::before,.tab.on::after{display:none}.tabs{padding:0}.folder{padding:0}}
 .book{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:700px){.book{grid-template-columns:1fr}}
 .page{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
@@ -38,6 +38,7 @@ ul{list-style:none;margin:0;padding:0}
 li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;margin-bottom:6px;background:var(--gov);border:1px solid transparent}
 li.self{background:var(--self);border-color:var(--selfb)}
 li.copy{background:var(--copy);border-color:var(--copyb)}
+li.brown{background:var(--brown);border:2px solid #8b5a2b}
 .tag.copy{background:var(--copy);border-color:var(--copyb)}
 .badge.c{background:var(--copyb);color:var(--copyt)}
 .box.small{margin-top:12px;padding:10px 12px}
@@ -121,7 +122,8 @@ li input{margin-top:5px;width:18px;height:18px;flex:none}
 <script>
 var items=[
 ["","動用經費簽辦用紙","團體務必蓋CGSS章",1],
-["1","支出憑證黏存單－經常門","團體務必蓋CGSS章",1],
+["1","支出憑證黏存單－經常門","黏貼領款收據/團體務必蓋CGSS章",1],
+["","上次支出憑證黏存單","預撥",2,1],
 ["2","分批(次)核銷表","",1],
 ["","上次分批(次)核銷表","",2],
 ["3","累計請款表","",1],
@@ -153,6 +155,7 @@ var cap=[
 ];
 function row(x){
 var li=document.createElement("li");if(x[3])li.className=x[3]==2?"copy":"self";
+if(x[4])li.className+=" brown";
 li.innerHTML="<input type='checkbox'><span class='n'>"+x[0]+"</span><span class='t'>"+x[1]+(x[2]?"<small>"+x[2]+"</small>":"")+"</span>"+(x[3]?"<span class='badge"+(x[3]==2?" c":"")+"'>"+(x[3]==2?"自行影印":"自行作業")+"</span>":"");
 return li}
 var L=document.getElementById("list"),C=document.getElementById("cap");
